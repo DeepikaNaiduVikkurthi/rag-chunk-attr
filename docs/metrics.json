@@ -1,0 +1,139 @@
+{
+  "metrics": {
+    "tests_total": 73,
+    "coverage_line_pct": 98.85,
+    "num_documents": 1200,
+    "num_chunks_baseline": 2544,
+    "num_queries": 200,
+    "baseline_e2e_pass_pct": 46.5,
+    "baseline_ragas_pass_pct": 57.5,
+    "baseline_false_passes": 38,
+    "baseline_false_pass_pct": 19.0,
+    "baseline_chunk_loss_count": 53,
+    "baseline_chunk_loss_pct": 26.5,
+    "baseline_rank_loss_count": 31,
+    "baseline_rank_loss_pct": 15.5,
+    "baseline_gen_loss_count": 17,
+    "baseline_gen_loss_pct": 8.5,
+    "baseline_ann_loss_count": 6,
+    "baseline_scan_reduction": 39.04,
+    "sentence_nprobe1_ann_loss": 38,
+    "sentence_nprobe8_e2e_pct": 66.5,
+    "sentence_nprobe8_scan_reduction": 4.93,
+    "sentence_nprobe32_e2e_pct": 71.0,
+    "overlap64_p2_ann_loss": 42,
+    "overlap128_p8_e2e_pct": 73.0,
+    "overlap128_p8_inflation": 1.42,
+    "version_distractor_false_pass_pct": 93.75,
+    "unanswerable_false_pass_pct": 33.33,
+    "resolution_floor_pct": 0.5,
+    "required_queries_sla_05": 600
+  },
+  "anchors": {
+    "tests_total": [
+      "{} tests"
+    ],
+    "coverage_line_pct": [
+      "{}% line coverage"
+    ],
+    "num_documents": [
+      "{} enterprise documents",
+      "{} documents"
+    ],
+    "num_chunks_baseline": [
+      "{} baseline chunks",
+      "{} chunks"
+    ],
+    "num_queries": [
+      "{} labeled queries",
+      "{} queries"
+    ],
+    "baseline_e2e_pass_pct": [
+      "{}% exact pass",
+      "{}% end-to-end exact pass"
+    ],
+    "baseline_ragas_pass_pct": [
+      "{}% naive RAGAS"
+    ],
+    "baseline_false_passes": [
+      "{} false passes",
+      "{}/200 false passes"
+    ],
+    "baseline_false_pass_pct": [
+      "{}% false-pass rate"
+    ],
+    "baseline_chunk_loss_count": [
+      "{} chunk-boundary losses",
+      "CHUNK_BOUNDARY_LOSS | {}"
+    ],
+    "baseline_chunk_loss_pct": [
+      "{}% of all queries"
+    ],
+    "baseline_rank_loss_count": [
+      "{} retrieval-rank losses",
+      "RETRIEVAL_RANK_LOSS | {}"
+    ],
+    "baseline_rank_loss_pct": [
+      "{}% retrieval-rank"
+    ],
+    "baseline_gen_loss_count": [
+      "{} generator losses",
+      "GENERATOR_FAITHFULNESS_LOSS | {}"
+    ],
+    "baseline_gen_loss_pct": [
+      "{}% generator"
+    ],
+    "baseline_ann_loss_count": [
+      "{} ANN recall losses",
+      "ANN_RECALL_LOSS | {}"
+    ],
+    "baseline_scan_reduction": [
+      "{}x scan reduction",
+      "{}x candidate-scan reduction"
+    ],
+    "sentence_nprobe1_ann_loss": [
+      "{} ANN misses"
+    ],
+    "sentence_nprobe8_e2e_pct": [
+      "{}% at nprobe=8"
+    ],
+    "sentence_nprobe8_scan_reduction": [
+      "{}x scan savings"
+    ],
+    "sentence_nprobe32_e2e_pct": [
+      "{}% flat-oracle ceiling"
+    ],
+    "overlap64_p2_ann_loss": [
+      "spikes to {} ANN losses",
+      "{} ANN recall losses at nprobe=2"
+    ],
+    "overlap128_p8_e2e_pct": [
+      "{}% exact pass at nprobe=8"
+    ],
+    "overlap128_p8_inflation": [
+      "{}x chunk inflation"
+    ],
+    "version_distractor_false_pass_pct": [
+      "{}% false-pass rate on version distractors"
+    ],
+    "unanswerable_false_pass_pct": [
+      "{}% false-pass rate on unanswerable traps"
+    ],
+    "resolution_floor_pct": [
+      "{}% resolution floor"
+    ],
+    "required_queries_sla_05": [
+      "{} zero-error queries"
+    ]
+  },
+  "checked_documents": [
+    "README.md",
+    "CHANGELOG.md",
+    "docs/adr/ADR-001-counterfactual-three-stage-attribution.md",
+    "docs/adr/ADR-002-deterministic-hash-projection-embeddings.md",
+    "docs/adr/ADR-003-boring-stdlib-core-and-optional-adapters.md",
+    "docs/adr/ADR-004-candidate-scan-ratios-over-wall-clock-ms.md",
+    "docs/adr/ADR-005-offline-measurement-boundary.md"
+  ],
+  "note": "Every value is produced by running the test suite and deterministic experiments."
+}

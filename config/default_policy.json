@@ -17,8 +17,8 @@
     "ngram_max": 2
   },
   "index": {
-    "num_clusters": 24,
-    "nprobe": 2,
+    "num_clusters": 32,
+    "nprobe": 1,
     "top_k": 5
   },
   "evaluation": {

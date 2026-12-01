@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rag-chunk-attr Interactive Explorer</title>
+  <style>
+    :root {
+      --bg: #0b1220; --card: #132238; --text: #f1f5f9;
+      --muted: #94a3b8; --accent: #38bdf8; --danger: #f87171; --ok: #34d399;
+      --border: #243b55;
+    }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { margin: 0 0 8px; font-size: 2rem; color: var(--accent); }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+    .k { font-size: 0.85rem; color: var(--muted); }
+    .v { font-size: 1.6rem; font-weight: 700; margin-top: 4px; }
+    .v.bad { color: var(--danger); }
+    .v.good { color: var(--ok); }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    button {
+      background: #1e293b; color: var(--text); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600;
+    }
+    button.active { background: var(--accent); color: #0b1220; border-color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    th { color: var(--accent); }
+    .bar-bg { background: #0f172a; border-radius: 6px; height: 14px; width: 100%; overflow: hidden; }
+    .bar-fg { background: var(--accent); height: 100%; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>rag-chunk-attr</h1>
+    <p class="sub">Zero-CDN interactive explorer backed directly by committed experiment receipts.</p>
+    <div class="grid" id="kpis"></div>
+    <div class="tabs">
+      <button class="active" onclick="showTab('stage', this)">1. Stage Attribution</button>
+      <button onclick="showTab('frontier', this)">2. IVF nprobe Frontier</button>
+      <button onclick="showTab('ablation', this)">3. Chunk &amp; Overlap Ablation</button>
+      <button onclick="showTab('traps', this)">4. False Passes &amp; Resolution Floor</button>
+    </div>
+    <div class="card" id="panel"></div>
+  </div>
+  <script>
+    const DATA = {"metrics": {"tests_total": 73, "coverage_line_pct": 98.85, "num_documents": 1200, "num_chunks_baseline": 2544, "num_queries": 200, "baseline_e2e_pass_pct": 46.5, "baseline_ragas_pass_pct": 57.5, "baseline_false_passes": 38, "baseline_false_pass_pct": 19.0, "baseline_chunk_loss_count": 53, "baseline_chunk_loss_pct": 26.5, "baseline_rank_loss_count": 31, "baseline_rank_loss_pct": 15.5, "baseline_gen_loss_count": 17, "baseline_gen_loss_pct": 8.5, "baseline_ann_loss_count": 6, "baseline_scan_reduction": 39.04, "sentence_nprobe1_ann_loss": 38, "sentence_nprobe8_e2e_pct": 66.5, "sentence_nprobe8_scan_reduction": 4.93, "sentence_nprobe32_e2e_pct": 71.0, "overlap64_p2_ann_loss": 42, "overlap128_p8_e2e_pct": 73.0, "overlap128_p8_inflation": 1.42, "version_distractor_false_pass_pct": 93.75, "unanswerable_false_pass_pct": 33.33, "resolution_floor_pct": 0.5, "required_queries_sla_05": 600}, "exp1": {"experiment": "exp1_stage_attribution", "seed": 42, "num_documents": 1200, "num_chunks": 2544, "num_queries": 200, "chunk_strategy": "fixed", "chunk_size_chars": 260, "overlap_chars": 0, "num_clusters": 32, "nprobe": 1, "top_k": 5, "e2e_pass_rate_pct": 46.5, "flat_oracle_pass_rate_pct": 49.5, "gold_injection_pass_rate_pct": 91.5, "naive_ragas_pass_rate_pct": 57.5, "false_pass_count": 38, "false_pass_rate_pct": 19.0, "avg_ann_candidates": 65.16, "avg_flat_candidates": 2544.0, "scan_reduction_ratio": 39.04, "resolution_floor_pct": 0.5, "required_queries_for_sla": 600, "stage_counts": {"PASS": 93, "ANN_RECALL_LOSS": 6, "CHUNK_BOUNDARY_LOSS": 53, "RETRIEVAL_RANK_LOSS": 31, "GENERATOR_FAITHFULNESS_LOSS": 17}, "stage_shares_pct": {"PASS": 46.5, "ANN_RECALL_LOSS": 3.0, "CHUNK_BOUNDARY_LOSS": 26.5, "RETRIEVAL_RANK_LOSS": 15.5, "GENERATOR_FAITHFULNESS_LOSS": 8.5}}, "exp2": {"experiment": "exp2_ann_frontier", "chunk_strategy": "sentence", "num_clusters": 32, "sweep": [{"nprobe": 1, "e2e_pass_rate_pct": 53.0, "ann_recall_loss_count": 38, "ann_recall_loss_pct": 19.0, "avg_ann_candidates": 75.8, "avg_flat_candidates": 2841.0, "scan_reduction_ratio": 37.48}, {"nprobe": 2, "e2e_pass_rate_pct": 56.0, "ann_recall_loss_count": 30, "ann_recall_loss_pct": 15.0, "avg_ann_candidates": 123.89, "avg_flat_candidates": 2841.0, "scan_reduction_ratio": 22.93}, {"nprobe": 4, "e2e_pass_rate_pct": 59.0, "ann_recall_loss_count": 24, "ann_recall_loss_pct": 12.0, "avg_ann_candidates": 267.42, "avg_flat_candidates": 2841.0, "scan_reduction_ratio": 10.62}, {"nprobe": 8, "e2e_pass_rate_pct": 66.5, "ann_recall_loss_count": 9, "ann_recall_loss_pct": 4.5, "avg_ann_candidates": 576.41, "avg_flat_candidates": 2841.0, "scan_reduction_ratio": 4.93}, {"nprobe": 16, "e2e_pass_rate_pct": 67.5, "ann_recall_loss_count": 7, "ann_recall_loss_pct": 3.5, "avg_ann_candidates": 1315.92, "avg_flat_candidates": 2841.0, "scan_reduction_ratio": 2.16}, {"nprobe": 32, "e2e_pass_rate_pct": 71.0, "ann_recall_loss_count": 0, "ann_recall_loss_pct": 0.0, "avg_ann_candidates": 2873.0, "avg_flat_candidates": 2841.0, "scan_reduction_ratio": 0.99}]}, "exp3": {"experiment": "exp3_chunk_overlap_ablation", "baseline_chunks": 2544, "ablations": [{"config_label": "fixed_0_p2", "strategy": "fixed", "overlap_chars": 0, "nprobe": 2, "num_chunks": 2544, "chunk_inflation_ratio": 1.0, "e2e_pass_rate_pct": 49.5, "chunk_boundary_loss": 53, "ann_recall_loss": 0, "retrieval_rank_loss": 31, "generator_loss": 17, "scan_reduction_ratio": 24.58}, {"config_label": "overlap_64_p2", "strategy": "overlap", "overlap_chars": 64, "nprobe": 2, "num_chunks": 3382, "chunk_inflation_ratio": 1.33, "e2e_pass_rate_pct": 51.5, "chunk_boundary_loss": 0, "ann_recall_loss": 42, "retrieval_rank_loss": 38, "generator_loss": 17, "scan_reduction_ratio": 24.39}, {"config_label": "overlap_128_p2", "strategy": "overlap", "overlap_chars": 128, "nprobe": 2, "num_chunks": 3622, "chunk_inflation_ratio": 1.42, "e2e_pass_rate_pct": 68.5, "chunk_boundary_loss": 0, "ann_recall_loss": 11, "retrieval_rank_loss": 35, "generator_loss": 17, "scan_reduction_ratio": 26.7}, {"config_label": "sentence_p2", "strategy": "sentence", "overlap_chars": 0, "nprobe": 2, "num_chunks": 2841, "chunk_inflation_ratio": 1.12, "e2e_pass_rate_pct": 56.0, "chunk_boundary_loss": 0, "ann_recall_loss": 30, "retrieval_rank_loss": 41, "generator_loss": 17, "scan_reduction_ratio": 22.93}, {"config_label": "fixed_0_p8", "strategy": "fixed", "overlap_chars": 0, "nprobe": 8, "num_chunks": 2544, "chunk_inflation_ratio": 1.0, "e2e_pass_rate_pct": 50.0, "chunk_boundary_loss": 53, "ann_recall_loss": 0, "retrieval_rank_loss": 30, "generator_loss": 17, "scan_reduction_ratio": 5.23}, {"config_label": "overlap_64_p8", "strategy": "overlap", "overlap_chars": 64, "nprobe": 8, "num_chunks": 3382, "chunk_inflation_ratio": 1.33, "e2e_pass_rate_pct": 64.5, "chunk_boundary_loss": 0, "ann_recall_loss": 16, "retrieval_rank_loss": 38, "generator_loss": 17, "scan_reduction_ratio": 5.4}, {"config_label": "overlap_128_p8", "strategy": "overlap", "overlap_chars": 128, "nprobe": 8, "num_chunks": 3622, "chunk_inflation_ratio": 1.42, "e2e_pass_rate_pct": 73.0, "chunk_boundary_loss": 0, "ann_recall_loss": 2, "retrieval_rank_loss": 35, "generator_loss": 17, "scan_reduction_ratio": 6.27}, {"config_label": "sentence_p8", "strategy": "sentence", "overlap_chars": 0, "nprobe": 8, "num_chunks": 2841, "chunk_inflation_ratio": 1.12, "e2e_pass_rate_pct": 66.5, "chunk_boundary_loss": 0, "ann_recall_loss": 9, "retrieval_rank_loss": 41, "generator_loss": 17, "scan_reduction_ratio": 4.93}]}, "exp4": {"experiment": "exp4_resolution_floor_and_traps", "total_queries": 200, "overall_resolution_floor_pct": 0.5, "cohorts": [{"cohort": "standard", "queries": 88, "exact_pass_count": 77, "exact_pass_pct": 87.5, "naive_ragas_pass_count": 77, "naive_ragas_pass_pct": 87.5, "false_pass_count": 0, "false_pass_pct": 0.0, "cohort_resolution_floor_pct": 1.1364}, {"cohort": "boundary_straddle", "queries": 56, "exact_pass_count": 0, "exact_pass_pct": 0.0, "naive_ragas_pass_count": 0, "naive_ragas_pass_pct": 0.0, "false_pass_count": 0, "false_pass_pct": 0.0, "cohort_resolution_floor_pct": 1.7857}, {"cohort": "version_distractor", "queries": 32, "exact_pass_count": 0, "exact_pass_pct": 0.0, "naive_ragas_pass_count": 30, "naive_ragas_pass_pct": 93.75, "false_pass_count": 30, "false_pass_pct": 93.75, "cohort_resolution_floor_pct": 3.125}, {"cohort": "unanswerable_trap", "queries": 24, "exact_pass_count": 16, "exact_pass_pct": 66.67, "naive_ragas_pass_count": 8, "naive_ragas_pass_pct": 33.33, "false_pass_count": 8, "false_pass_pct": 33.33, "cohort_resolution_floor_pct": 4.1667}], "sla_sample_requirements": [{"target_error_rate_pct": 2.0, "confidence_pct": 95.0, "required_zero_error_queries": 150, "supported_by_current_corpus": true}, {"target_error_rate_pct": 1.0, "confidence_pct": 95.0, "required_zero_error_queries": 300, "supported_by_current_corpus": false}, {"target_error_rate_pct": 0.5, "confidence_pct": 95.0, "required_zero_error_queries": 600, "supported_by_current_corpus": false}, {"target_error_rate_pct": 0.1, "confidence_pct": 95.0, "required_zero_error_queries": 2996, "supported_by_current_corpus": false}]}};
+    const m = DATA.metrics;
+    document.getElementById("kpis").innerHTML = [
+      ["E2E Exact Pass", m.baseline_e2e_pass_pct + "%", "bad"],
+      ["Naive RAGAS Pass", m.baseline_ragas_pass_pct + "%", ""],
+      ["False Passes", m.baseline_false_passes + " / " + m.num_queries + " (" + m.baseline_false_pass_pct + "%)", "bad"],
+      ["Top Root Cause", "Chunk Splits (" + m.baseline_chunk_loss_count + ")", "bad"],
+      ["Verified Suite", m.tests_total + " tests | " + m.coverage_line_pct + "%", "good"]
+    ].map(([k, v, cls]) => `<div class="card"><div class="k">${k}</div><div class="v ${cls}">${v}</div></div>`).join("");
+
+    function showTab(name, btn) {
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const el = document.getElementById("panel");
+      if (name === "stage") {
+        const rows = Object.entries(DATA.exp1.stage_counts).map(([s, c]) => {
+          const pct = DATA.exp1.stage_shares_pct[s];
+          return `<tr><td>${s}</td><td>${c}</td><td>${pct}%</td><td style="width:35%"><div class="bar-bg"><div class="bar-fg" style="width:${pct}%"></div></div></td></tr>`;
+        }).join("");
+        el.innerHTML = `<h2>Baseline Stage Breakdown (fixed 260-char, overlap=0, IVF nprobe=1/32)</h2><table><thead><tr><th>Stage</th><th>Count</th><th>Share</th><th>Distribution</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } else if (name === "frontier") {
+        const rows = DATA.exp2.sweep.map(r => `<tr><td>${r.nprobe}</td><td>${r.e2e_pass_rate_pct}%</td><td>${r.ann_recall_loss_count}</td><td>${r.avg_ann_candidates}</td><td>${r.scan_reduction_ratio}x</td></tr>`).join("");
+        el.innerHTML = `<h2>IVF nprobe vs. Candidate-Scan Reduction (sentence chunking)</h2><table><thead><tr><th>nprobe</th><th>E2E Pass</th><th>ANN Loss</th><th>Avg Candidates</th><th>Scan Reduction</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } else if (name === "ablation") {
+        const rows = DATA.exp3.ablations.map(r => `<tr><td>${r.config_label}</td><td>${r.num_chunks} (${r.chunk_inflation_ratio}x)</td><td>${r.e2e_pass_rate_pct}%</td><td>${r.chunk_boundary_loss}</td><td>${r.ann_recall_loss}</td><td>${r.scan_reduction_ratio}x</td></tr>`).join("");
+        el.innerHTML = `<h2>Chunking &amp; Overlap Interaction Across nprobe=2 and nprobe=8</h2><table><thead><tr><th>Config</th><th>Chunks (Inflation)</th><th>E2E Pass</th><th>Chunk Loss</th><th>ANN Loss</th><th>Scan Reduction</th></tr></thead><tbody>${rows}</tbody></table>`;
+      } else {
+        const crows = DATA.exp4.cohorts.map(r => `<tr><td>${r.cohort}</td><td>${r.queries}</td><td>${r.exact_pass_pct}%</td><td>${r.naive_ragas_pass_pct}%</td><td>${r.false_pass_count} (${r.false_pass_pct}%)</td><td>${r.cohort_resolution_floor_pct}%</td></tr>`).join("");
+        const srows = DATA.exp4.sla_sample_requirements.map(r => `<tr><td>${r.target_error_rate_pct}%</td><td>${r.confidence_pct}%</td><td>${r.required_zero_error_queries}</td><td>${r.supported_by_current_corpus ? "Supported" : "Unsupported"}</td></tr>`).join("");
+        el.innerHTML = `<h2>Adversarial Cohort False Passes</h2><table><thead><tr><th>Cohort</th><th>Queries</th><th>Exact Pass</th><th>Naive RAGAS</th><th>False Passes</th><th>Floor (1/N)</th></tr></thead><tbody>${crows}</tbody></table><h2 style="margin-top:24px">Rule-of-Three Sample Requirements</h2><table><thead><tr><th>Target Error</th><th>Confidence</th><th>Required Zero-Error Queries</th><th>200-Query Status</th></tr></thead><tbody>${srows}</tbody></table>`;
+      }
+    }
+    showTab("stage");
+  </script>
+</body>
+</html>

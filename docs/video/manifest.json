@@ -1,0 +1,17 @@
+{
+  "note": "Captured from real command stdout; replay paced by measured execution.",
+  "segments": [
+    {
+      "label": "Baseline counterfactual attribution + remediation comparison",
+      "command": "python3 -m rag_chunk_attr.cli audit --compare",
+      "exit_code": 0,
+      "wall_seconds": 13.387
+    },
+    {
+      "label": "Verify machine-checked receipts directly against README.md",
+      "command": "python3 tools/check_numbers.py",
+      "exit_code": 0,
+      "wall_seconds": 0.025
+    }
+  ]
+}

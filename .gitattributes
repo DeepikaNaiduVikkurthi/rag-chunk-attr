@@ -1,0 +1,13 @@
+*.py text eol=lf linguist-language=Python
+*.sql text eol=lf linguist-language=SQL
+*.sh text eol=lf linguist-language=Shell
+Dockerfile text eol=lf linguist-language=Dockerfile
+Makefile text eol=lf linguist-language=Makefile
+docs/index.html text eol=lf linguist-detectable=true
+docs/experiments/*.json linguist-generated=true
+docs/metrics.json linguist-generated=true
+docs/video/manifest.json linguist-generated=true
+docs/charts/*.png binary
+assets/*.png binary
+docs/video/*.gif binary
+docs/video/*.mp4 binary

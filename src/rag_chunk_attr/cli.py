@@ -13,7 +13,11 @@ import json
 import sys
 from pathlib import Path
 
-from rag_chunk_attr.attribution import AttributionReport, FailureStage, run_counterfactual_audit
+from rag_chunk_attr.attribution import (
+    AttributionReport,
+    FailureStage,
+    run_counterfactual_audit,
+)
 from rag_chunk_attr.config import AuditPolicy, PolicyError, load_policy
 from rag_chunk_attr.storage import persist_report
 
@@ -21,14 +25,15 @@ DEFAULT_POLICY_PATH = Path(__file__).resolve().parents[2] / "config" / "default_
 
 
 def _format_single_report(report: AttributionReport) -> str:
+    p = report.policy
     lines = [
         "RAG Counterfactual Attribution Audit",
         (
             f"Corpus: {report.num_documents} docs | {report.num_chunks} chunks | "
-            f"{report.num_queries} queries | strategy={report.policy.chunking.strategy} "
-            f"(size={report.policy.chunking.chunk_size_chars}, "
-            f"overlap={report.policy.chunking.overlap_chars}) | "
-            f"IVF nprobe={report.policy.index.nprobe}/{report.policy.index.num_clusters}"
+            f"{report.num_queries} queries | strategy={p.chunking.strategy} "
+            f"(size={p.chunking.chunk_size_chars}, "
+            f"overlap={p.chunking.overlap_chars}) | "
+            f"IVF nprobe={p.index.nprobe}/{p.index.num_clusters}"
         ),
         "",
         f"{'Stage':<30} {'Count':>7} {'Share':>9}",
@@ -50,7 +55,8 @@ def _format_single_report(report: AttributionReport) -> str:
             ),
             (
                 f"Candidate Scan Reduction:  {report.scan_reduction_ratio:6.2f}x "
-                f"(avg {report.avg_ann_candidates:.1f} vs {report.avg_flat_candidates:.1f} chunks)"
+                f"(avg {report.avg_ann_candidates:.1f} vs "
+                f"{report.avg_flat_candidates:.1f} chunks)"
             ),
             (
                 f"Resolution Floor (1/N):    {report.resolution_floor_pct:6.2f}% "
@@ -62,10 +68,16 @@ def _format_single_report(report: AttributionReport) -> str:
     return "\n".join(lines)
 
 
+def _stage_delta(base: AttributionReport, rem: AttributionReport, stage: FailureStage) -> str:
+    return f"{rem.stage_counts[stage.value] - base.stage_counts[stage.value]:+d}"
+
+
 def _format_comparison_table(
     baseline: AttributionReport,
     remediated: AttributionReport,
 ) -> str:
+    b_cnt = baseline.stage_counts
+    r_cnt = remediated.stage_counts
     rows = [
         (
             "End-to-End Exact Pass %",
@@ -75,35 +87,27 @@ def _format_comparison_table(
         ),
         (
             "Chunk Boundary Loss",
-            str(baseline.stage_counts[FailureStage.CHUNK_BOUNDARY_LOSS.value]),
-            str(remediated.stage_counts[FailureStage.CHUNK_BOUNDARY_LOSS.value]),
-            (
-                f"{remediated.stage_counts[FailureStage.CHUNK_BOUNDARY_LOSS.value] - baseline.stage_counts[FailureStage.CHUNK_BOUNDARY_LOSS.value]:+d}"
-            ),
+            str(b_cnt[FailureStage.CHUNK_BOUNDARY_LOSS.value]),
+            str(r_cnt[FailureStage.CHUNK_BOUNDARY_LOSS.value]),
+            _stage_delta(baseline, remediated, FailureStage.CHUNK_BOUNDARY_LOSS),
         ),
         (
             "ANN Recall Loss",
-            str(baseline.stage_counts[FailureStage.ANN_RECALL_LOSS.value]),
-            str(remediated.stage_counts[FailureStage.ANN_RECALL_LOSS.value]),
-            (
-                f"{remediated.stage_counts[FailureStage.ANN_RECALL_LOSS.value] - baseline.stage_counts[FailureStage.ANN_RECALL_LOSS.value]:+d}"
-            ),
+            str(b_cnt[FailureStage.ANN_RECALL_LOSS.value]),
+            str(r_cnt[FailureStage.ANN_RECALL_LOSS.value]),
+            _stage_delta(baseline, remediated, FailureStage.ANN_RECALL_LOSS),
         ),
         (
             "Retrieval Rank Loss",
-            str(baseline.stage_counts[FailureStage.RETRIEVAL_RANK_LOSS.value]),
-            str(remediated.stage_counts[FailureStage.RETRIEVAL_RANK_LOSS.value]),
-            (
-                f"{remediated.stage_counts[FailureStage.RETRIEVAL_RANK_LOSS.value] - baseline.stage_counts[FailureStage.RETRIEVAL_RANK_LOSS.value]:+d}"
-            ),
+            str(b_cnt[FailureStage.RETRIEVAL_RANK_LOSS.value]),
+            str(r_cnt[FailureStage.RETRIEVAL_RANK_LOSS.value]),
+            _stage_delta(baseline, remediated, FailureStage.RETRIEVAL_RANK_LOSS),
         ),
         (
             "Generator Loss",
-            str(baseline.stage_counts[FailureStage.GENERATOR_FAITHFULNESS_LOSS.value]),
-            str(remediated.stage_counts[FailureStage.GENERATOR_FAITHFULNESS_LOSS.value]),
-            (
-                f"{remediated.stage_counts[FailureStage.GENERATOR_FAITHFULNESS_LOSS.value] - baseline.stage_counts[FailureStage.GENERATOR_FAITHFULNESS_LOSS.value]:+d}"
-            ),
+            str(b_cnt[FailureStage.GENERATOR_FAITHFULNESS_LOSS.value]),
+            str(r_cnt[FailureStage.GENERATOR_FAITHFULNESS_LOSS.value]),
+            _stage_delta(baseline, remediated, FailureStage.GENERATOR_FAITHFULNESS_LOSS),
         ),
         (
             "Indexed Chunks",
@@ -118,8 +122,12 @@ def _format_comparison_table(
             f"{remediated.scan_reduction_ratio - baseline.scan_reduction_ratio:+.2f}x",
         ),
     ]
+    base_label = (
+        f"Baseline ({baseline.policy.chunking.strategy},"
+        f"p={baseline.policy.index.nprobe})"
+    )
     header = (
-        f"{'Metric':<26} {f'Baseline ({baseline.policy.chunking.strategy},p={baseline.policy.index.nprobe})':>20} "
+        f"{'Metric':<26} {base_label:>20} "
         f"{'Sentence + nprobe=8':>20} {'Delta':>12}"
     )
     sep = f"{'-' * 26} {'-' * 20} {'-' * 20} {'-' * 12}"

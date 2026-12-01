@@ -1,0 +1,77 @@
+{
+  "experiment": "exp4_resolution_floor_and_traps",
+  "total_queries": 200,
+  "overall_resolution_floor_pct": 0.5,
+  "cohorts": [
+    {
+      "cohort": "standard",
+      "queries": 88,
+      "exact_pass_count": 77,
+      "exact_pass_pct": 87.5,
+      "naive_ragas_pass_count": 77,
+      "naive_ragas_pass_pct": 87.5,
+      "false_pass_count": 0,
+      "false_pass_pct": 0.0,
+      "cohort_resolution_floor_pct": 1.1364
+    },
+    {
+      "cohort": "boundary_straddle",
+      "queries": 56,
+      "exact_pass_count": 0,
+      "exact_pass_pct": 0.0,
+      "naive_ragas_pass_count": 0,
+      "naive_ragas_pass_pct": 0.0,
+      "false_pass_count": 0,
+      "false_pass_pct": 0.0,
+      "cohort_resolution_floor_pct": 1.7857
+    },
+    {
+      "cohort": "version_distractor",
+      "queries": 32,
+      "exact_pass_count": 0,
+      "exact_pass_pct": 0.0,
+      "naive_ragas_pass_count": 30,
+      "naive_ragas_pass_pct": 93.75,
+      "false_pass_count": 30,
+      "false_pass_pct": 93.75,
+      "cohort_resolution_floor_pct": 3.125
+    },
+    {
+      "cohort": "unanswerable_trap",
+      "queries": 24,
+      "exact_pass_count": 16,
+      "exact_pass_pct": 66.67,
+      "naive_ragas_pass_count": 8,
+      "naive_ragas_pass_pct": 33.33,
+      "false_pass_count": 8,
+      "false_pass_pct": 33.33,
+      "cohort_resolution_floor_pct": 4.1667
+    }
+  ],
+  "sla_sample_requirements": [
+    {
+      "target_error_rate_pct": 2.0,
+      "confidence_pct": 95.0,
+      "required_zero_error_queries": 150,
+      "supported_by_current_corpus": true
+    },
+    {
+      "target_error_rate_pct": 1.0,
+      "confidence_pct": 95.0,
+      "required_zero_error_queries": 300,
+      "supported_by_current_corpus": false
+    },
+    {
+      "target_error_rate_pct": 0.5,
+      "confidence_pct": 95.0,
+      "required_zero_error_queries": 600,
+      "supported_by_current_corpus": false
+    },
+    {
+      "target_error_rate_pct": 0.1,
+      "confidence_pct": 95.0,
+      "required_zero_error_queries": 2996,
+      "supported_by_current_corpus": false
+    }
+  ]
+}

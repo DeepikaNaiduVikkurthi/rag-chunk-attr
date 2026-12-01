@@ -1,0 +1,38 @@
+{
+  "experiment": "exp1_stage_attribution",
+  "seed": 42,
+  "num_documents": 1200,
+  "num_chunks": 2544,
+  "num_queries": 200,
+  "chunk_strategy": "fixed",
+  "chunk_size_chars": 260,
+  "overlap_chars": 0,
+  "num_clusters": 32,
+  "nprobe": 1,
+  "top_k": 5,
+  "e2e_pass_rate_pct": 46.5,
+  "flat_oracle_pass_rate_pct": 49.5,
+  "gold_injection_pass_rate_pct": 91.5,
+  "naive_ragas_pass_rate_pct": 57.5,
+  "false_pass_count": 38,
+  "false_pass_rate_pct": 19.0,
+  "avg_ann_candidates": 65.16,
+  "avg_flat_candidates": 2544.0,
+  "scan_reduction_ratio": 39.04,
+  "resolution_floor_pct": 0.5,
+  "required_queries_for_sla": 600,
+  "stage_counts": {
+    "PASS": 93,
+    "ANN_RECALL_LOSS": 6,
+    "CHUNK_BOUNDARY_LOSS": 53,
+    "RETRIEVAL_RANK_LOSS": 31,
+    "GENERATOR_FAITHFULNESS_LOSS": 17
+  },
+  "stage_shares_pct": {
+    "PASS": 46.5,
+    "ANN_RECALL_LOSS": 3.0,
+    "CHUNK_BOUNDARY_LOSS": 26.5,
+    "RETRIEVAL_RANK_LOSS": 15.5,
+    "GENERATOR_FAITHFULNESS_LOSS": 8.5
+  }
+}

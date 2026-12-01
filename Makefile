@@ -1,5 +1,5 @@
 PYTHON ?= python3
-PYTHONPATH := src
+PYTHONPATH := src:.
 
 .PHONY: help hygiene lint test experiments receipts verify evidence clean
 

@@ -1,0 +1,61 @@
+{
+  "experiment": "exp2_ann_frontier",
+  "chunk_strategy": "sentence",
+  "num_clusters": 32,
+  "sweep": [
+    {
+      "nprobe": 1,
+      "e2e_pass_rate_pct": 53.0,
+      "ann_recall_loss_count": 38,
+      "ann_recall_loss_pct": 19.0,
+      "avg_ann_candidates": 75.8,
+      "avg_flat_candidates": 2841.0,
+      "scan_reduction_ratio": 37.48
+    },
+    {
+      "nprobe": 2,
+      "e2e_pass_rate_pct": 56.0,
+      "ann_recall_loss_count": 30,
+      "ann_recall_loss_pct": 15.0,
+      "avg_ann_candidates": 123.89,
+      "avg_flat_candidates": 2841.0,
+      "scan_reduction_ratio": 22.93
+    },
+    {
+      "nprobe": 4,
+      "e2e_pass_rate_pct": 59.0,
+      "ann_recall_loss_count": 24,
+      "ann_recall_loss_pct": 12.0,
+      "avg_ann_candidates": 267.42,
+      "avg_flat_candidates": 2841.0,
+      "scan_reduction_ratio": 10.62
+    },
+    {
+      "nprobe": 8,
+      "e2e_pass_rate_pct": 66.5,
+      "ann_recall_loss_count": 9,
+      "ann_recall_loss_pct": 4.5,
+      "avg_ann_candidates": 576.41,
+      "avg_flat_candidates": 2841.0,
+      "scan_reduction_ratio": 4.93
+    },
+    {
+      "nprobe": 16,
+      "e2e_pass_rate_pct": 67.5,
+      "ann_recall_loss_count": 7,
+      "ann_recall_loss_pct": 3.5,
+      "avg_ann_candidates": 1315.92,
+      "avg_flat_candidates": 2841.0,
+      "scan_reduction_ratio": 2.16
+    },
+    {
+      "nprobe": 32,
+      "e2e_pass_rate_pct": 71.0,
+      "ann_recall_loss_count": 0,
+      "ann_recall_loss_pct": 0.0,
+      "avg_ann_candidates": 2873.0,
+      "avg_flat_candidates": 2841.0,
+      "scan_reduction_ratio": 0.99
+    }
+  ]
+}

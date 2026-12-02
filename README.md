@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/deepikanaiduv/rag-chunk-attr/actions/workflows/ci.yml"><img src="https://github.com/deepikanaiduv/rag-chunk-attr/actions/workflows/ci.yml/badge.svg" alt="CI Status"></a>
+
   <a href="https://deepikanaiduv.github.io/rag-chunk-attr/"><img src="https://img.shields.io/badge/Interactive_Explorer-GitHub_Pages-38bdf8" alt="Interactive Explorer"></a>
   <img src="https://img.shields.io/badge/Python-3.11%20|%203.12%20|%203.13-3776ab" alt="Python Versions">
   <img src="https://img.shields.io/badge/Tests-73_passed-22c55e" alt="Tests">
